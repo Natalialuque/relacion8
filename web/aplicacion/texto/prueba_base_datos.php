@@ -5,17 +5,15 @@ include_once(dirname(__FILE__) . "/../../cabecera.php");
 //barra de ubicacion logica que nos indica donde estamos
  $ubicacion = [
  "pagina principal"=> "../../index.php",
- "relacion 1"=> "./index.php",
- "Ejercicio 1"=>"ejercicio1.php"
+ "PruebaBase"=> "./prueba_base_datos.php",
 
  ];
-
 
 
 //datos basicos 
 $usuaio = getenv("MYSQL_USER");
 $contrasenias = getenv("MYSQL_PASSWORD");
-$servidor= ("localhost:3307");
+$servidor= getenv("MYSQL_SERVIDOR");
 $basedatos = getenv("MYSQL_DATABASE");
 
 $bd = mysqli_connect($servidor,$usuaio,$contrasenias,$basedatos);
@@ -29,10 +27,10 @@ if($bd ->connect_errno){
 //establecemos mi lenguaje 
 $bd -> set_charset("utf8");
 
-$consulta = mysqli_query($bd,"SELECT * FROM personas");
+//$consulta = mysqli_query($bd,"SELECT * FROM personas");
 
 //Me devuelve un objeto de tipo mysql, con esto obtengo la primera fila de mi consulta
-$fila = mysqli_fetch_assoc($consulta);
+//$fila = mysqli_fetch_assoc($consulta);
 
 inicioCabecera("APLICACION PRIMER TRIMESTRE");
 cabecera();

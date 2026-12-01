@@ -1,5 +1,6 @@
 <?php
 include_once(dirname(__FILE__) . "/cabecera.php");
+
 //controlador
 
 $usuario=getenv("MYSQL_USER");
@@ -26,7 +27,7 @@ function cuerpo()
     <br><br>
      <h3 id="TituloCuerpo">Ejercicios</h3>
     <ul>
-        
+        <a href="./aplicacion/texto/prueba_base_datos.php">hola</a>
 
     </ul>   
    
