@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: BD
--- Tiempo de generación: 01-12-2026 a las 13:48:47
+-- Tiempo de generación: 02-12-2026 a las 13:34:51
 -- Versión del servidor: 26.10.0
 -- Versión de PHP: 8.3.37
 
@@ -42,6 +42,14 @@ CREATE TABLE `usuarios` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_spanish2_ci;
 
 --
+-- Volcado de datos para la tabla `usuarios`
+--
+
+INSERT INTO `usuarios` (`cod_usuario`, `nick`, `nombre`, `nif`, `direccion`, `poblacion`, `provincia`, `cp`, `fecha_nacimiento`, `borrado`, `foto`) VALUES
+(1, 'crisT', 'cristian', '25621007L', 'c/bobadilla', 'Antequera', 'malaga', '29200', '2005-12-16', 0, ''),
+(2, 'natA', 'natalia', '25351878J', 'c/Codo', 'Mollina', 'Málaga', '29532', '2004-04-04', 0, '');
+
+--
 -- Índices para tablas volcadas
 --
 
@@ -60,7 +68,7 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `cod_usuario` int NOT NULL AUTO_INCREMENT;
+  MODIFY `cod_usuario` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

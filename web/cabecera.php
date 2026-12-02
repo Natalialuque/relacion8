@@ -1,5 +1,4 @@
 <?php 
-error_reporting(0);
 date_default_timezone_set('Europe/Madrid'); //para el tema de las horas 
 
 define("RUTABASE", dirname(__FILE__));
@@ -30,12 +29,15 @@ spl_autoload_register(function ($clase){
 // La clase tiene que existir ANTES de abrir la sesión
 require_once(RUTABASE."/aplicacion/clases/RegistroTexto.php");
 
-
 //Para las sesiones 
 session_start();
 
 include(RUTABASE."/aplicacion/plantilla/plantilla.php");
 include(RUTABASE."/scripts/librerias/validacion.php");
+require_once(RUTABASE."/aplicacion/config/acceso_bd.php");
+
+
+mysqli_report(MYSQLI_REPORT_ERROR);
 
 
 

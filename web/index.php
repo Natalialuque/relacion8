@@ -28,6 +28,7 @@ function cuerpo()
      <h3 id="TituloCuerpo">Ejercicios</h3>
     <ul>
         <a href="./aplicacion/texto/prueba_base_datos.php">hola</a>
+        <a href="./aplicacion/config/acceso_bd.php">prueba de acceso </a>
 
     </ul>   
    
