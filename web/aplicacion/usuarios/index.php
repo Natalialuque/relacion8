@@ -74,3 +74,8 @@ function tablaCompleta(){
 function tablaFiltrados(){
     
 }
+
+//definimos la tabla en la cabecera 
+$tabla = [
+
+];
