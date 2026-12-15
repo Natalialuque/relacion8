@@ -99,6 +99,19 @@ class ACLBD extends ACLBase{
      */
     public function getCodRole(string $nombre):int|false
     {
+         if (!$this->_hayConeccion)
+        return false;
+
+        // mismo tratamiento que en anadirRole
+        $nombre=mb_substr(mb_strtolower($nombre),0,30);
+        $nombre=$this->_sqli->escape_string($nombre);
+
+        $resul=$this->_sqli->query("SELECT cod_acl_role FROM acl_roles WHERE nombre='$nombre'");
+        if (!$resul)
+            return false;
+
+        $fila=$resul->fetch_assoc();
+        return $fila ? (int)$fila["cod_acl_role"] : false;
     }
 
     /**
@@ -162,7 +175,11 @@ class ACLBD extends ACLBase{
      */
     function getPermisoRole(int $codRole, int $numero):bool
     {
-             
+        if ($numero<1 || $numero>10)
+        return false;
+
+        $permisos=$this->getPermisosRole($codRole);
+        return $permisos!==false && $permisos[$numero];
     }
 
     /**
@@ -194,7 +211,8 @@ class ACLBD extends ACLBase{
         //$contrasena=md5($this->_prefijo.$contrasena);
        
         //usando sha1
-        $contrasena=mb_substr(sha1($contrasena),0,64);
+        //$contrasena=mb_substr(sha1($contrasena),0,64);
+        $contrasena=password_hash($contrasena, PASSWORD_BCRYPT);
         
         //usando blowfish
         //$contrasena= password_hash($contrasena, PASSWORD_BCRYPT);
@@ -236,7 +254,11 @@ class ACLBD extends ACLBase{
      */
     function existeCodUsuario(int $codUsuario):bool
     {
+        if (!$this->_hayConeccion)
+                return false;
 
+        $resul=$this->_sqli->query("SELECT cod_acl_usuario FROM acl_usuarios WHERE cod_acl_usuario=$codUsuario");
+        return $resul && $resul->fetch_assoc()!==null;
         
     }
 
@@ -265,6 +287,16 @@ class ACLBD extends ACLBase{
      */
     function esValido(string $nick, string $contrasena):bool
     {
+        $cod=$this->getCodUsuario($nick);
+        if ($cod===false || $this->getBorrado($cod))   // un borrado no puede entrar
+            return false;
+
+        $resul=$this->_sqli->query("SELECT contrasenia FROM acl_usuarios WHERE cod_acl_usuario=$cod");
+        if (!$resul)
+            return false;
+
+        $fila=$resul->fetch_assoc();
+        return $fila!==null && password_verify($contrasena, $fila["contrasenia"]);
  
     }
 
@@ -282,7 +314,7 @@ class ACLBD extends ACLBase{
         if (!$this->_hayConeccion)
             return false;
 
-        if ($this->existeCodigoUsuario($codUsuario)=== false)
+        if ($this->existeCodUsuario($codUsuario)=== false)
             return false;    
 
         $resul = $this->getPermisos($codUsuario);
@@ -302,7 +334,11 @@ class ACLBD extends ACLBase{
      */
     function getPermisos(int $codUsuario):array|false
     {
+        $codRole=$this->getUsuarioRole($codUsuario);
+        if ($codRole===false)
+                return false;
 
+         return $this->getPermisosRole($codRole);
     }
 
     /**
@@ -316,7 +352,7 @@ class ACLBD extends ACLBase{
         if (!$this->_hayConeccion)
             return false;
 
-        if ($this->existeCodigoUsuario($codUsuario)=== false)
+        if ($this->existeCodUsuario($codUsuario)=== false)
             return false;    
             
         
@@ -343,7 +379,7 @@ class ACLBD extends ACLBase{
         if (!$this->_hayConeccion)
             return false;
             
-        if ($this->existeCodigoUsuario($codUsuario)=== false)
+        if ($this->existeCodUsuario($codUsuario)=== false)
             return false;    
         
         $consulta = "SELECT borrado FROM acl_usuarios ".
@@ -365,6 +401,15 @@ class ACLBD extends ACLBase{
      */
     function getUsuarioRole(int $codUsuario):int|false
     {
+        if (!$this->_hayConeccion)
+        return false;
+
+        $resul=$this->_sqli->query("SELECT cod_acl_role FROM acl_usuarios WHERE cod_acl_usuario=$codUsuario");
+        if (!$resul)
+            return false;
+
+        $fila=$resul->fetch_assoc();
+        return $fila ? (int)$fila["cod_acl_role"] : false;
 
     }
 
@@ -403,14 +448,15 @@ class ACLBD extends ACLBase{
         if (!$this->_hayConeccion)
             return false;
             
-        if ($this->existeCodigoUsuario($codUsuario)=== false)
+        if ($this->existeCodUsuario($codUsuario)=== false)
             return false;    
 
         //usando md5
         //$contrasenia=md5($this->_prefijo.$contrasenia);
        
         //usando sha1
-        $contrasenia=mb_substr(sha1($contrasenia),0,64);
+        //$contrasenia=mb_substr(sha1($contrasenia),0,64);
+        $contrasenia=password_hash($contrasenia, PASSWORD_BCRYPT);
         
         //usando blowfish
         //$contrasenia= password_hash($contrasenia, PASSWORD_BCRYPT);
@@ -435,7 +481,7 @@ class ACLBD extends ACLBase{
     {
         if (!$this->_hayConeccion)
             return false;
-        if ($this->existeCodigoUsuario($codUsuario)=== false)
+        if ($this->existeCodUsuario($codUsuario)=== false)
             return false;    
 
         $borrado=$borrado?"1":"0";
@@ -455,7 +501,10 @@ class ACLBD extends ACLBase{
      */
     function setUsuarioRole(int $codUsuario, int $role):bool
     {
+        if (!$this->existeCodUsuario($codUsuario) || !$this->existeRole($role))
+            return false;
 
+         return (bool)$this->_sqli->query("UPDATE acl_usuarios SET cod_acl_role=$role WHERE cod_acl_usuario=$codUsuario");
     }
 
 
@@ -468,7 +517,7 @@ class ACLBD extends ACLBase{
     function dameUsuarios():array
     {
         if (!$this->_hayConeccion)
-            return false;
+            return [];
 
         
         $consulta = "SELECT cod_acl_usuario, nick ".
@@ -492,7 +541,18 @@ class ACLBD extends ACLBase{
      */
     function dameRoles():array
     {
- 
+        if (!$this->_hayConeccion)
+                return [];
+
+            $datos=$this->_sqli->query("SELECT cod_acl_role, nombre FROM acl_roles ORDER BY cod_acl_role");
+            if (!$datos)
+                return [];
+
+            $res=[];
+            while ($fila=$datos->fetch_assoc())
+                $res[(int)$fila["cod_acl_role"]]=$fila["nombre"];
+
+            return $res;
     }
 
 }

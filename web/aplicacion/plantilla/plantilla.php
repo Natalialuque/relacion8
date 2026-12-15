@@ -95,6 +95,7 @@ function inicioCuerpo($cabecera, ?array $ubicacion = null)
 
                         <?php if ($acceso->puedePermiso(2)) { ?>
                             <li><a href="/aplicacion/usuarios/index.php">Usuarios</a></li>
+
                         <?php } ?>
                     <?php } ?>
                 </ul>

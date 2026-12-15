@@ -126,10 +126,12 @@ class Acceso {
      * @return bool Devuelve true si hay usuario registrado y tiene el permiso indicado
      */
     public function puedePermiso(int $numero):bool {
-       if($numero<1 || $numero>10) return false;
-       if($this->hayUsuario())
-            return in_array("perm".$numero, $this->_permisos);
-        return false;
+       if ($numero<1 || $numero>10) return false;
+
+        if ($this->hayUsuario())
+            return !empty($this->_permisos[$numero]);
+
+         return false;
     }
     
     

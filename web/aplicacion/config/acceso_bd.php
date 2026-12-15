@@ -1,11 +1,13 @@
 <?php
 //datos basicos 
-$usuaio = getenv("MYSQL_USER");
+$usuario = getenv("MYSQL_USER");
 $contrasenias = getenv("MYSQL_PASSWORD");
 $servidor= getenv("MYSQL_SERVIDOR");
 $basedatos = getenv("MYSQL_DATABASE");
 
-$bd = mysqli_connect($servidor,$usuaio,$contrasenias,$basedatos);
+
+
+$bd = mysqli_connect($servidor,$usuario,$contrasenias,$basedatos);
 
 if(!$bd || $bd ->connect_errno){
     

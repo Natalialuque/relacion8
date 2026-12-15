@@ -16,15 +16,15 @@ spl_autoload_register(function ($clase){
     //la carga de la carpeta scripts donde tenemos la carpeta clases 
     $ruta=RUTABASE."/scripts/clases/";
     $fichero=$ruta."$clase.php";
-    //
-    if (file_exists($fichero))
-        {
-            require_once($fichero);
-        }
-      else
-        {
-            throw new Exception("La clase $clase no se ha encontrado.");
-        }
+
+    
+    if (file_exists($fichero)) {
+        require_once($fichero);
+    }
+    
+    else {
+        throw new Exception("La clase $clase no se ha encontrado.");
+    }
 });
 // La clase tiene que existir ANTES de abrir la sesión
 require_once(RUTABASE."/aplicacion/clases/RegistroTexto.php");
@@ -64,5 +64,5 @@ const COLORESFONDO = [
 
 
 //Crea una instancia de cada una de nuestras clases 
-$acl = new ACLArray();
+$acl = new ACLBD($servidor,$usuario,$contrasenias,$basedatos);;
 $acceso = new Acceso();

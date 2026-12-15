@@ -1,0 +1,5 @@
+USUARIO 1 -->  "alumno" // "alumno123" //permiso 1
+USUARIO 2 --> "profesor" // "profesor123" //permiso 1 2 3
+USUARIO 3 --> "nata" // "natalia123" // permiso 1 2 3
+USUARIO 4 --> "consultor" // "consultor123" // permiso 1 2
+---------------------------------------------------------
