@@ -1,5 +1,4 @@
 <?php 
-error_reporting(0);
 date_default_timezone_set('Europe/Madrid'); //para el tema de las horas 
 
 define("RUTABASE", dirname(__FILE__));
@@ -17,25 +16,28 @@ spl_autoload_register(function ($clase){
     //la carga de la carpeta scripts donde tenemos la carpeta clases 
     $ruta=RUTABASE."/scripts/clases/";
     $fichero=$ruta."$clase.php";
-    //
-    if (file_exists($fichero))
-        {
-            require_once($fichero);
-        }
-      else
-        {
-            throw new Exception("La clase $clase no se ha encontrado.");
-        }
+
+    
+    if (file_exists($fichero)) {
+        require_once($fichero);
+    }
+    
+    else {
+        throw new Exception("La clase $clase no se ha encontrado.");
+    }
 });
 // La clase tiene que existir ANTES de abrir la sesión
 require_once(RUTABASE."/aplicacion/clases/RegistroTexto.php");
-
 
 //Para las sesiones 
 session_start();
 
 include(RUTABASE."/aplicacion/plantilla/plantilla.php");
 include(RUTABASE."/scripts/librerias/validacion.php");
+require_once(RUTABASE."/aplicacion/config/acceso_bd.php");
+
+
+mysqli_report(MYSQLI_REPORT_ERROR);
 
 
 
@@ -62,5 +64,5 @@ const COLORESFONDO = [
 
 
 //Crea una instancia de cada una de nuestras clases 
-$acl = new ACLArray();
+$acl = new ACLBD($servidor,$usuario,$contrasenias,$basedatos);;
 $acceso = new Acceso();
